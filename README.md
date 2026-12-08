@@ -234,3 +234,9 @@ and configuration management; agent execution remains behind
 ## Code-owned orchestration profiles
 
 `IAgentOrchestratorProfile` extends `IBase` and defines discoverable code-owned orchestration configuration. `getName()` is the lowercase unqualified class name, `getRuntimeId()` is static and matches the consuming runtime, `getId()` is the stable profile ID within that runtime, and `getSettings()` returns runtime-specific configuration without secrets or per-execution state. The owning runtime discovers, validates and materializes settings; the contract provides no engine, registry or persistence. Presentation labels may be localized by the owning plugin. No MissionBay DTO is part of the Foundation contract.
+
+`IEmbeddingFilterCriterion` defines discoverable source-owned indexing selection. `EmbeddingSourceReference` carries a stable source identity and optional native container/item identifiers. Implementations should extend `AbstractEmbeddingFilterCriterion`. Matching failures must propagate rather than authorize exclusion; the existing inventory owner performs queue reconciliation.
+
+### Embedding content inventory
+
+`IEmbeddingContentProvider`, `AbstractEmbeddingContentProvider`, `ContentCursorDto`, `ContentUnitDto` and `ContentBatchDto` define a source-neutral complete inventory. Stable locators are required; numeric native IDs are optional. The Foundation owns contracts and DTOs only.

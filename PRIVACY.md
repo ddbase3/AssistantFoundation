@@ -287,3 +287,7 @@ The contract-only `AgentInteractionRequest::toPublicArray()` projection omits in
 ## Code-owned orchestration profile contract
 
 `IAgentOrchestratorProfile` describes immutable technical settings for a specific runtime. Definitions must not contain secrets or per-execution state or read/write persistent agent/profile settings. The interface does not transmit or store data. Actual orchestration, disclosure, retention, authorization and deletion remain the responsibility of the consuming runtime and configured components.
+
+The embedding filter criterion contract adds a neutral source-reference DTO and validation/matching methods. It does not itself persist metadata, transmit content, schedule work or authorize retrieval. Host implementations own metadata reads and inventory owners reconcile the queue; their privacy documentation describes actual processing.
+
+The source-neutral inventory DTOs and `IEmbeddingContentProvider` carry existing source identity, optional native IDs, titles, descriptions, timestamps and version tokens. They do not persist or transmit data themselves. The source and MissionBay inventory implementations own processing and retention.
