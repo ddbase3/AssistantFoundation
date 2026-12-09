@@ -627,3 +627,11 @@ Declaration: `IAgentOrchestratorProfile extends IBase`.
 * `getSettings(): array`
 
 `IAgentOrchestratorProfile` extends `IBase` and defines discoverable code-owned orchestration configuration. `getName()` is the lowercase unqualified class name, `getRuntimeId()` is static and matches the consuming runtime, `getId()` is the stable profile ID within that runtime, and `getSettings()` returns runtime-specific configuration without secrets or per-execution state. The owning runtime discovers, validates and materializes settings; the contract provides no engine, registry or persistence. Presentation labels may be localized by the owning plugin. No MissionBay DTO is part of the Foundation contract.
+
+### IEmbeddingContentLookup
+
+```php
+public function fetchUnitBySourceIntId(int $sourceIntId): ?ContentUnitDto;
+```
+
+Optional point lookup for existing embedding content providers. The native ID is scoped to the provider's source system and kind. A failed read must throw; `null` is reserved for authoritative absence. This interface extends `IEmbeddingContentProvider` and adds no storage or authorization behavior.

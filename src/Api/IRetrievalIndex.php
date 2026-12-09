@@ -61,7 +61,19 @@ interface IRetrievalIndex {
 	public function deleteCollection(string $collectionKey): void;
 
 	/**
-	 * @return array<string,mixed>
+	 * Read the physical collection's current backend information without creating
+	 * a collection, modifying indexes or retrieving stored point contents.
+	 *
+	 * @param string $collectionKey Configured logical collection key.
+	 * @return array<string,mixed> Includes boolean `exists`: true only for a
+	 *     confirmed existing collection, false only for confirmed absence.
+	 *     Optional `points_count`, `indexed_vectors_count`, `backend_status`,
+	 *     `index_schema`, `actual_index_schema`, `expected_payload_schema` and
+	 *     `payload_schema` describe the count, state and expected/actual schema.
+	 *     Unknown counts are null or omitted; absence is not an empty collection.
+	 *     Backend-specific diagnostic information may also be present.
+	 * @throws \RuntimeException If backend access fails or the response cannot
+	 *     establish existence. Failure must not be reported as absence.
 	 */
 	public function getInfo(string $collectionKey): array;
 }

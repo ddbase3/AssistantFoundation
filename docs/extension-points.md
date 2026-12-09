@@ -1399,3 +1399,7 @@ The consuming administration may localize or replace the returned fallback promp
 ## Code-owned orchestration profiles
 
 `IAgentOrchestratorProfile` extends `IBase` and defines discoverable code-owned orchestration configuration. `getName()` is the lowercase unqualified class name, `getRuntimeId()` is static and matches the consuming runtime, `getId()` is the stable profile ID within that runtime, and `getSettings()` returns runtime-specific configuration without secrets or per-execution state. The owning runtime discovers, validates and materializes settings; the contract provides no engine, registry or persistence. Presentation labels may be localized by the owning plugin. No MissionBay DTO is part of the Foundation contract.
+
+### Optional embedding content lookup
+
+`IEmbeddingContentLookup` is an optional extension of `IEmbeddingContentProvider` for stable native numeric IDs. `fetchUnitBySourceIntId()` returns the current `ContentUnitDto` or `null` for definite absence, and throws on a failed read. The owning source reuses its ordinary content-provider implementation. The generic inventory runner owns queue writes, eligibility and fingerprints. Existing providers need not implement this interface.

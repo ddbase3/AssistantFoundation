@@ -291,3 +291,9 @@ The contract-only `AgentInteractionRequest::toPublicArray()` projection omits in
 The embedding filter criterion contract adds a neutral source-reference DTO and validation/matching methods. It does not itself persist metadata, transmit content, schedule work or authorize retrieval. Host implementations own metadata reads and inventory owners reconcile the queue; their privacy documentation describes actual processing.
 
 The source-neutral inventory DTOs and `IEmbeddingContentProvider` carry existing source identity, optional native IDs, titles, descriptions, timestamps and version tokens. They do not persist or transmit data themselves. The source and MissionBay inventory implementations own processing and retention.
+
+`IEmbeddingContentLookup` adds an optional read of the current inventory unit by positive native numeric ID. It defines no new data fields, persistence, recipients or access decisions. Source and queue implementations own those responsibilities.
+
+The collection information contract specifies a read-only status result, with optional aggregate counts and backend schema metadata. The Foundation does not send, persist or expose this information itself. The concrete backend and authorized administration determine actual recipients and access restrictions; `getInfo()` is not an authorization grant or a point-content read.
+
+`IEmbeddingSelectionAwareContentProvider` adds a read-only selection parameter to the existing source enumeration for native query restriction. No new content fields, persistence, network recipients, or authorization grants are introduced.

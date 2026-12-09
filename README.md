@@ -240,3 +240,11 @@ and configuration management; agent execution remains behind
 ### Embedding content inventory
 
 `IEmbeddingContentProvider`, `AbstractEmbeddingContentProvider`, `ContentCursorDto`, `ContentUnitDto` and `ContentBatchDto` define a source-neutral complete inventory. Stable locators are required; numeric native IDs are optional. The Foundation owns contracts and DTOs only.
+
+### Targeted inventory lookup
+
+`IEmbeddingContentLookup` extends the existing `IEmbeddingContentProvider` with `fetchUnitBySourceIntId(int): ?ContentUnitDto`. Only providers with stable positive native numeric IDs implement this optional capability. The current unit uses the same identity and version semantics as `fetchChanged()`. `null` means authoritative absence; read failures throw. The inventory owner applies the same configured selection and fingerprint logic to both scan and point lookup. Providers continue to extend `AbstractEmbeddingContentProvider`; no separate lookup base or execution service is needed.
+
+Collection diagnostics use the existing `IRetrievalIndex::getInfo()` operation: explicit confirmed existence or absence, optional counts and schema/status metadata. Backend failures remain errors. No extra lifecycle or inspection interface is required.
+
+`IEmbeddingSelectionAwareContentProvider` optionally extends the existing page enumeration with the inventory owner's normalized criteria. It restricts the native candidate query before pagination, without changing source identities, cursor semantics or the authoritative matching and reconciliation path. Providers without this capability retain their existing enumeration contract.

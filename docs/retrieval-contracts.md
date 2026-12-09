@@ -70,3 +70,7 @@ Retrieval uses:
 * `RetrievalSearchResult`
 
 These types keep backend-specific Qdrant payloads and response structures outside consumer code.
+
+## Collection existence in diagnostics
+
+`IRetrievalIndex::getInfo()` is a non-mutating collection information read. It returns `exists` as a boolean: true for confirmed existence and false only for confirmed absence. Backend errors and responses that cannot establish existence throw. Optional counts, expected/actual schema and backend status are diagnostic metadata; unknown counts remain null or absent and a missing collection is distinct from an existing empty collection. It does not grant permission to inspect points.
