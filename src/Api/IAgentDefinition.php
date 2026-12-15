@@ -17,7 +17,7 @@
 
 namespace Base3\AssistantFoundation\Api;
 
-use Base3\CoreFoundation\Api\IBase;
+use Base3\CoreFoundation\Settings\Api\IFixedSettingsDefinition;
 
 /**
  * Declares a code-owned agent whose existence and identity are independent
@@ -26,7 +26,7 @@ use Base3\CoreFoundation\Api\IBase;
  * Implementations are discovered through IClassMap. Configuration remains
  * editable and persisted by IAgentConfigurationService, not by this class.
  */
-interface IAgentDefinition extends IBase {
+interface IAgentDefinition extends IFixedSettingsDefinition {
 
 	/**
 	 * Returns the immutable agent identifier in the shared "agent" group.

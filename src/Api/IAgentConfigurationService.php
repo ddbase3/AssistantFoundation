@@ -33,7 +33,8 @@ interface IAgentConfigurationService {
 	 *                              includes fixed class-defined agents.
 	 * @return array<string,mixed> Records keyed by agent id. Malformed stored
 	 *                             records remain visible to existing diagnostics.
-	 *                             Fixed agents are included even without storage.
+	 *                             Available fixed agents are included even without storage.
+	 *                             Excluded fixed identities and their stored overrides are omitted.
 	 * @throws \Throwable On storage or invalid/duplicate fixed definitions.
 	 * @sideEffects Reads storage and discovers definitions; does not persist.
 	 */
@@ -46,7 +47,7 @@ interface IAgentConfigurationService {
 	 * @param string $settingsGroup Existing SettingsStore group. Only "agent"
 	 *                              includes fixed definitions.
 	 * @return array<string,mixed>|null Stored or effective fixed configuration,
-	 *                                  or null if no such agent exists. The fixed
+	 *                                  or null if absent or excluded by composition. The fixed
 	 *                                  identity label cannot be overridden.
 	 * @throws \Throwable On storage or invalid/duplicate fixed definitions.
 	 * @sideEffects Reads storage; does not persist.
@@ -54,11 +55,12 @@ interface IAgentConfigurationService {
 	public function getAgent(string $id, string $settingsGroup = 'agent'): ?array;
 
 	/**
-	 * Checks whether an agent is stored or declared by a fixed definition.
+	 * Checks effective agent presence, not identity reservation.
 	 *
 	 * @param string $id Exact technical agent id.
 	 * @param string $settingsGroup Existing SettingsStore group.
-	 * @return bool True for stored records or fixed definitions in "agent".
+	 * @return bool True for ordinary stored records or available fixed definitions in "agent".
+	 *              Use isFixed() to check reserved code-owned identities.
 	 * @throws \Throwable On storage or invalid/duplicate fixed definitions.
 	 * @sideEffects None beyond reads.
 	 */
@@ -68,7 +70,7 @@ interface IAgentConfigurationService {
 	 * Checks whether the id is owned by a discovered IAgentDefinition.
 	 *
 	 * @param string $id Exact technical agent id in the "agent" group.
-	 * @return bool Whether the identity and existence are code-owned.
+	 * @return bool Whether the identity and existence are code-owned, even when excluded.
 	 * @throws \Throwable On invalid or conflicting discovered definitions.
 	 * @sideEffects No persistence.
 	 */
@@ -80,6 +82,7 @@ interface IAgentConfigurationService {
 	 * @param string $id Exact technical agent id.
 	 * @param array<string,mixed> $settings Complete editable configuration.
 	 * @return void
+	 * @throws \LogicException When a fixed definition is excluded by composition.
 	 * @throws \InvalidArgumentException When a fixed agent label is changed or
 	 *                                   an id is invalid.
 	 * @throws \Throwable On persistence or invalid/duplicate definitions.

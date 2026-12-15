@@ -17,7 +17,7 @@
 
 namespace Base3\AssistantFoundation\Api;
 
-use Base3\CoreFoundation\Api\IBase;
+use Base3\CoreFoundation\Settings\Api\IFixedSettingsDefinition;
 
 /**
  * Declares an immutable, runtime-specific orchestration profile.
@@ -26,7 +26,7 @@ use Base3\CoreFoundation\Api\IBase;
  * validates and materializes the settings; this contract does not execute
  * an agent or persist settings.
  */
-interface IAgentOrchestratorProfile extends IBase {
+interface IAgentOrchestratorProfile extends IFixedSettingsDefinition {
 
 	/**
 	 * Returns the stable runtime identifier.

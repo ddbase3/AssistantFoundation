@@ -104,6 +104,9 @@ Model, provider, result, memory, and vector contracts are normally implemented b
 | `IImageGenerationModel` | plugins may provide image-generation adapters without importing MissionBay APIs | direct adapter/resource | `Base3\MissionBay\Resource\ConfiguredImageModelAgentResource` |
 | `IAiProvider` | plugins may provide transport/provider implementations | direct adapter | `Base3\MissionBay\Transport\OpenAiCompatibleTransport` |
 | `IServiceDriverDefinition` | specialty plugins may contribute configured service drivers for every provider/service type | class-map discovery | `Base3\MissionBay\ServiceDriver\OpenAiChatServiceDriverDefinition` |
+| `IConnectionDefinition` | plugin-owned connection settings with composition-controlled availability | class-map discovery | `Base3\MissionBay\Connection\OpenAiConnectionDefinition` |
+| `IServiceDefinition` | plugin-owned provider service settings in an existing service group | class-map discovery | `Base3\Base3XrmWebsite\Service\Base3QdrantVectorStoreDefinition` |
+| `IServiceConfigurationService` | effective configured provider service records and activation | container service | `Base3\MissionBay\Service\ServiceConfigurationService` |
 | `IConnectionDriverDefinition` | specialty plugins may contribute connection protocols and connection-only schemas | class-map discovery | `Base3\MissionBay\ConnectionDriver\HttpConnectionDriverDefinition` |
 | `IAiResult` | plugins may add provider-neutral result DTOs | result contract | `Base3\AssistantFoundation\Dto\AiChatResult` |
 | `IAiServiceTester` | plugins may add service health tests | class-map discovery | `Base3\AssistantRuntime\Display\AiServiceDashboardDisplay` consumer |

@@ -9,6 +9,10 @@ The shared contracts are:
 ```text
 Base3\AssistantFoundation\Api\IServiceDriverDefinition
 Base3\AssistantFoundation\Api\IConnectionDriverDefinition
+Base3\AssistantFoundation\Api\IConnectionDefinition
+Base3\AssistantFoundation\Api\IConnectionConfigurationService
+Base3\AssistantFoundation\Api\IServiceDefinition
+Base3\AssistantFoundation\Api\IServiceConfigurationService
 Base3\AssistantFoundation\Api\IImageGenerationModel
 Base3\AssistantFoundation\Api\IAiChatModel
 Base3\AssistantFoundation\Api\IAiEmbeddingModel
@@ -177,3 +181,15 @@ A runtime interface that uses MissionBay-owned DTOs or behavior remains in Missi
 `IConfigurableVectorSearch` extends the provider-neutral `IVectorSearch` contract with `setOptions()` and `getOptions()`. It is the runtime implementation interface for discoverable vector-search service drivers. A consuming runtime loads the referenced connection and service settings, then supplies the resolved values to the implementation.
 
 The configured adapter therefore receives values such as `endpoint`, `auth_type`, `auth_header_name`, the resolved authentication secret, `collection`, and timeouts. It must not persist or resolve credentials itself.
+
+## Fixed connection records
+
+`IConnectionDefinition` extends `IFixedSettingsDefinition`; it declares a stable ID, immutable label, editability and defaults in the existing connection schema. It does not define a driver, store records or include secrets. Extend `AbstractFixedSettingsDefinition` (available by default), or override `isAvailableByDefault()` for optional offerings. The consuming runtime binds `IConnectionConfigurationService`, which owns effective connection reads, identity protection and mutations. Excluded definitions and their stored overrides are absent from effective lookup and listing, but their IDs remain protected. Editable overrides remain in the existing `connection` group; re-inclusion restores them. The service returns internal settings that can contain credentials. Authorized UI/export callers must use the existing redacted projection. No new authorization or secret backend is introduced.
+
+## Fixed provider service records and activation
+
+`IServiceDefinition` extends the same `IFixedSettingsDefinition` contract. Its service type determines the existing `service-<type>` group; its stable record ID is distinct from its global class-map name. It declares an immutable name, editability and deterministic settings defaults. A provider service is not a service driver. Define it in the module that owns the specific configuration, extend `AbstractFixedSettingsDefinition`, and let `IClassMap` discover it.
+
+The runtime binds `IServiceConfigurationService` to the authoritative settings owner. Available fixed records and ordinary stored records are listed together. Editable stored fields replace top-level defaults, except immutable ID, name and type. Exclusion hides the effective record and preserves its reserved identity and stored overrides. No automatic seeding, copying, new settings groups or reference migration occurs. Existing authorization applies to every administration action. The same `fixedSettingsDefinitionOverrides` container parameter controls both connection and service definitions by exact `getName()`; no additional composition logic is needed.
+
+The service's own `enabled` setting is independent of the connection's. `isEnabled(array $settings)` derives effective activation from the service flag and the existence and activation of its effective referenced connection. It is not a health check, credential resolution or authorization. Runtime selectors must use this effective result. Administration must keep the original flag editable and visible, including when a connection is disabled. Switching a connection off or back on does not save dependent service records. An unavailable or disabled connection blocks runtime resolution; no replacement connection or driver is selected. Draft tests retain the existing explicit test path and require an active connection.

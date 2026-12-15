@@ -131,7 +131,7 @@ writes to SettingsStore and must not implement a second execution runtime.
 
 `IAgentConfigurationService` is the one consumer-facing contract for agent
 configuration. In the standard `agent` group it resolves stored records and
-all discovered definitions together. A defined agent exists without a stored
+composition-available discovered definitions together. An available defined agent exists without a stored
 record. The implementation must preserve existing saved configuration, force
 only the code-owned identity label, prevent deletion, and permit updates to
 all other settings. It must reject duplicate definition IDs and must not
@@ -149,4 +149,6 @@ configurable orchestrator profiles, model presets or memory implementations.
 
 ## Code-owned orchestration profiles
 
-`IAgentOrchestratorProfile` extends `IBase` and defines discoverable code-owned orchestration configuration. `getName()` is the lowercase unqualified class name, `getRuntimeId()` is static and matches the consuming runtime, `getId()` is the stable profile ID within that runtime, and `getSettings()` returns runtime-specific configuration without secrets or per-execution state. The owning runtime discovers, validates and materializes settings; the contract provides no engine, registry or persistence. Presentation labels may be localized by the owning plugin. No MissionBay DTO is part of the Foundation contract.
+`IAgentOrchestratorProfile` extends `IFixedSettingsDefinition` and defines discoverable code-owned orchestration configuration. `getName()` is the lowercase unqualified class name, `getRuntimeId()` is static and matches the consuming runtime, `getId()` is the stable profile ID within that runtime, and `getSettings()` returns runtime-specific configuration without secrets or per-execution state. The owning runtime discovers, validates and materializes settings; the contract provides no engine, registry or persistence. Presentation labels may be localized by the owning plugin. No MissionBay DTO is part of the Foundation contract.
+
+`IAgentDefinition` and `IAgentOrchestratorProfile` inherit `isAvailableByDefault()` from CoreFoundation. An excluded fixed identity remains reserved; `getAgent()` returns null and `hasAgent()` returns false, while `isFixed()` remains true. Its stored overrides remain intact. Explicit or automatic orchestrator resolution considers only available profiles. Composition is separate from activation and authorization.

@@ -248,3 +248,7 @@ and configuration management; agent execution remains behind
 Collection diagnostics use the existing `IRetrievalIndex::getInfo()` operation: explicit confirmed existence or absence, optional counts and schema/status metadata. Backend failures remain errors. No extra lifecycle or inspection interface is required.
 
 `IEmbeddingSelectionAwareContentProvider` optionally extends the existing page enumeration with the inventory owner's normalized criteria. It restricts the native candidate query before pagination, without changing source identities, cursor semantics or the authoritative matching and reconciliation path. Providers without this capability retain their existing enumeration contract.
+
+## Code-owned configurations
+
+`IAgentDefinition`, `IAgentOrchestratorProfile` (including its auto-selectable specialization) and the provider settings contracts `IConnectionDefinition` and `IServiceDefinition` extend CoreFoundation's `IFixedSettingsDefinition`. Implementations normally extend `AbstractFixedSettingsDefinition`; direct implementers must supply `isAvailableByDefault()`. `IConnectionConfigurationService` and `IServiceConfigurationService` own effective connection and provider service settings, respectively; they are separate from driver discovery. Effective provider activation requires both the service and its referenced connection to be enabled, without altering either stored flag. See [service and connection drivers](docs/service-and-connection-drivers.md).
