@@ -252,3 +252,20 @@ Collection diagnostics use the existing `IRetrievalIndex::getInfo()` operation: 
 ## Code-owned configurations
 
 `IAgentDefinition`, `IAgentOrchestratorProfile` (including its auto-selectable specialization) and the provider settings contracts `IConnectionDefinition` and `IServiceDefinition` extend CoreFoundation's `IFixedSettingsDefinition`. Implementations normally extend `AbstractFixedSettingsDefinition`; direct implementers must supply `isAvailableByDefault()`. `IConnectionConfigurationService` and `IServiceConfigurationService` own effective connection and provider service settings, respectively; they are separate from driver discovery. Effective provider activation requires both the service and its referenced connection to be enabled, without altering either stored flag. See [service and connection drivers](docs/service-and-connection-drivers.md).
+
+## Optional workspace capability
+
+`IAgentConversationWorkspaceService` is an additive optional capability exposed
+by supporting conversation runtime services; existing conversation/memory
+interfaces remain unchanged. The configured host and runtime own scope,
+authorization and provider access. Implementations must not treat a string
+conversation ID as authorization.
+
+The optional `ARTIFACT_DOWNLOAD_LINK_CONTEXT_KEY` on this interface identifies
+an in-process host callback in the existing execution context. Its arguments
+are the artifact ID and exact ETag returned by an authorized workspace
+operation. The host binds the callback to the current conversation and
+configuration. It is not serialized, stored, accepted from the browser/model,
+or used to grant permissions. A host without a download endpoint omits it.
+A runtime may expose the resulting host link as artifact metadata, not a
+provider URL. Actual downloads always require a fresh authorization check.

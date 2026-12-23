@@ -303,3 +303,15 @@ The collection information contract specifies a read-only status result, with op
 The shared contracts declare technical defaults and effective availability; they do not themselves persist data or contact providers. `IConnectionConfigurationService` returns internal connection settings, potentially including configured credentials. Implementing services and authorized consumers must preserve existing secret handling and redacted display/export projections. Exclusion is not data deletion.
 
 `IServiceDefinition` and `IServiceConfigurationService` extend this model to existing provider service settings groups. These contracts do not persist data or contact external services themselves. Effective activation is a read-only evaluation of existing flags, not a new persisted status or credential check. Excluding a fixed definition is not deletion of its stored settings or remote data.
+
+## Optional conversation workspace interface
+
+The optional workspace API defines a transport-neutral host operation contract.
+It stores no data itself. Implementations own authorization, streamed file
+processing, reference storage and deletion. No change to memory storage or
+retention contracts is introduced.
+
+The optional artifact link callback is scoped to one trusted execution and
+creates no new persistence or disclosure by itself. Generated links identify
+a host conversation, artifact and revision, not a credential. Hosts and
+runtimes own the disclosure, storage and authorization of these references.
