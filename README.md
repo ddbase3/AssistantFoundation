@@ -271,6 +271,9 @@ A runtime may expose the resulting host link as artifact metadata, not a
 provider URL. Actual downloads always require a fresh authorization check.
 
 The optional workspace action arguments distinguish `area=input` (paginated
-input file metadata, revision-bound path download) from the default
-`area=output` (published immutable artifacts). No new interface or action
-endpoint is required. Raw work/output paths are not host downloads.
+input file metadata, revision-bound path download and explicitly authorized
+deletion) from the default `area=output` (published immutable artifacts).
+The `delete` action requires `area=input`, a canonical non-root input file path
+and the exact listed strong ETag. It reauthorizes write access, does not allocate
+a workspace, and never deletes directories or work/output contents. The same
+interface and host endpoint are used; method signatures are unchanged.

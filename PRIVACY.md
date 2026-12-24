@@ -317,6 +317,7 @@ a host conversation, artifact and revision, not a credential. Hosts and
 runtimes own the disclosure, storage and authorization of these references.
 
 The workspace capability documents the input file metadata and exact revision
-download arguments. The interface itself performs no processing or storage;
-the host/runtime authorize each listing and transfer and document their
-actual recipients and retention.
+download and deletion arguments. The interface itself performs no processing
+or storage; the host/runtime authorize each listing, transfer and input-file
+deletion and document the actual recipients and retention. Deleting a file
+is not a request to erase previously processed data, derived artifacts or backups.
