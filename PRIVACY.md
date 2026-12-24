@@ -315,3 +315,8 @@ The optional artifact link callback is scoped to one trusted execution and
 creates no new persistence or disclosure by itself. Generated links identify
 a host conversation, artifact and revision, not a credential. Hosts and
 runtimes own the disclosure, storage and authorization of these references.
+
+The workspace capability documents the input file metadata and exact revision
+download arguments. The interface itself performs no processing or storage;
+the host/runtime authorize each listing and transfer and document their
+actual recipients and retention.

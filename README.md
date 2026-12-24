@@ -269,3 +269,8 @@ configuration. It is not serialized, stored, accepted from the browser/model,
 or used to grant permissions. A host without a download endpoint omits it.
 A runtime may expose the resulting host link as artifact metadata, not a
 provider URL. Actual downloads always require a fresh authorization check.
+
+The optional workspace action arguments distinguish `area=input` (paginated
+input file metadata, revision-bound path download) from the default
+`area=output` (published immutable artifacts). No new interface or action
+endpoint is required. Raw work/output paths are not host downloads.

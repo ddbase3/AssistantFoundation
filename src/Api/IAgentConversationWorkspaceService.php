@@ -44,8 +44,14 @@ interface IAgentConversationWorkspaceService {
 	 * @param string $conversationId Existing conversation identity within the trusted channel.
 	 * @param string $action One of list, upload, download, install, install_artifact; release is reserved for the trusted host session lifecycle.
 	 * @param array<string,mixed> $arguments Action-specific file name/length, artifact ID, SHA-256, ETag or cursor.
+	 * For list/download, optional area "input" selects input files (canonical input/ path and exact ETag
+	 * for download); omitted area or "output" selects published immutable artifacts. Independent cursors
+	 * are scoped to their listing. No raw work/ or output/ path is accessible through host downloads.
 	 * @param resource|null $stream Caller-owned input stream for upload/install, output stream for download.
 	 * @return array<string,mixed> Operation metadata; no credentials or provider routing references.
+	 * An input listing returns items with canonical path, display filename relative to input/,
+	 * size_bytes and ETag, a next_cursor (null when complete) and limit. Directories are not
+	 * downloadable items. A download returns the attachment name and verified size_bytes.
 	 * @throws \Throwable Denial, unsupported capability, invalid arguments or provider failure.
 	 * Downloads never allocate; partial streams must be discarded on failure.
 	 */
