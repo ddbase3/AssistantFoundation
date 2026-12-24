@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -31,9 +31,13 @@ interface IAiFileCapableChatModel extends IAiChatModel {
 
 	public function deleteFile(AiProviderFileReference $reference): void;
 
-	/** @param array<int,AiProviderFileReference> $references */
+	/**
+	 * @param array<int,AiProviderFileReference> $references
+	 */
 	public function setFileReferences(array $references): void;
 
-	/** @return array<int,AiProviderFileReference> */
+	/**
+	 * @return array<int,AiProviderFileReference>
+	 */
 	public function getFileReferences(): array;
 }

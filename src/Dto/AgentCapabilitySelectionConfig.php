@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -82,7 +82,9 @@ final class AgentCapabilitySelectionConfig {
 		}
 	}
 
-	/** @param array<string,mixed> $config */
+	/**
+	 * @param array<string,mixed> $config
+	 */
 	public static function fromArray(array $config): self {
 		return new self(
 			enabled: self::boolValue($config['enabled'] ?? true, true),
@@ -104,7 +106,9 @@ final class AgentCapabilitySelectionConfig {
 		);
 	}
 
-	/** @param array<int,string> $toolNames */
+	/**
+	 * @param array<int,string> $toolNames
+	 */
 	public function withAlwaysAvailable(array $toolNames): self {
 		return new self(
 			$this->enabled,
@@ -130,13 +134,20 @@ final class AgentCapabilitySelectionConfig {
 	public function getStrategy(): string { return $this->strategy; }
 	public function getMaxTools(): int { return $this->maxTools; }
 	public function getSelectAllThreshold(): int { return $this->selectAllThreshold; }
-	/** @return array<int,string> */ public function getIncludeTools(): array { return $this->includeTools; }
-	/** @return array<int,string> */ public function getExcludeTools(): array { return $this->excludeTools; }
-	/** @return array<int,string> */ public function getIncludeTags(): array { return $this->includeTags; }
-	/** @return array<int,string> */ public function getExcludeTags(): array { return $this->excludeTags; }
-	/** @return array<int,string> */ public function getIncludeCategories(): array { return $this->includeCategories; }
-	/** @return array<int,string> */ public function getExcludeCategories(): array { return $this->excludeCategories; }
-	/** @return array<int,string> */ public function getAlwaysAvailable(): array { return $this->alwaysAvailable; }
+	/**
+	 * @return array<int,string> */ public function getIncludeTools(): array { return $this->includeTools; }
+	/**
+	 * @return array<int,string> */ public function getExcludeTools(): array { return $this->excludeTools; }
+	/**
+	 * @return array<int,string> */ public function getIncludeTags(): array { return $this->includeTags; }
+	/**
+	 * @return array<int,string> */ public function getExcludeTags(): array { return $this->excludeTags; }
+	/**
+	 * @return array<int,string> */ public function getIncludeCategories(): array { return $this->includeCategories; }
+	/**
+	 * @return array<int,string> */ public function getExcludeCategories(): array { return $this->excludeCategories; }
+	/**
+	 * @return array<int,string> */ public function getAlwaysAvailable(): array { return $this->alwaysAvailable; }
 	public function isSticky(): bool { return $this->sticky; }
 	public function getSemanticCandidateTools(): int { return $this->semanticCandidateTools; }
 	public function getSemanticMaxPromptCharacters(): int { return $this->semanticMaxPromptCharacters; }
@@ -144,7 +155,9 @@ final class AgentCapabilitySelectionConfig {
 	public function getMaxSources(): int { return $this->maxSources; }
 	public function selectsSources(): bool { return $this->selectionUnit === self::SELECTION_UNIT_SOURCE; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'enabled' => $this->enabled,
@@ -166,7 +179,9 @@ final class AgentCapabilitySelectionConfig {
 		];
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	private static function strings(mixed $values): array {
 		if (!is_array($values)) {
 			return [];

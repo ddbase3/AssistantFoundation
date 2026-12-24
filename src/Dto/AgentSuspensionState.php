@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -26,7 +26,9 @@ final class AgentSuspensionState {
 	public const LIFECYCLE_RESOLVED = 'resolved';
 	public const LIFECYCLE_EXPIRED = 'expired';
 
-	/** @param array<int,mixed> $interactionRequests */
+	/**
+	 * @param array<int,mixed> $interactionRequests
+	 */
 	public function __construct(
 		private readonly bool $suspended = false,
 		private readonly string $status = AgentExecutionStatus::RUNNING,
@@ -55,7 +57,8 @@ final class AgentSuspensionState {
 	public function isSuspended(): bool { return $this->suspended; }
 	public function isActive(): bool { return $this->lifecycle === self::LIFECYCLE_ACTIVE; }
 	public function getStatus(): string { return $this->status; }
-	/** @return array<int,mixed> */ public function getInteractionRequests(): array { return $this->interactionRequests; }
+	/**
+	 * @return array<int,mixed> */ public function getInteractionRequests(): array { return $this->interactionRequests; }
 	public function getResumeHandle(): string { return $this->resumeHandle; }
 	public function getCreatedAt(): string { return $this->createdAt; }
 	public function getExpiresAt(): string { return $this->expiresAt; }
@@ -63,7 +66,9 @@ final class AgentSuspensionState {
 	public function getResolution(): ?AgentSuspensionResolution { return $this->resolution; }
 	public function getId(): string { return $this->id; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'id' => $this->id,
@@ -83,7 +88,9 @@ final class AgentSuspensionState {
 		];
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public static function getAllowedLifecycles(): array {
 		return [self::LIFECYCLE_ACTIVE, self::LIFECYCLE_RESOLVED, self::LIFECYCLE_EXPIRED];
 	}

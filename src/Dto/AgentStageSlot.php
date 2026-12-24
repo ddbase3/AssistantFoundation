@@ -3,12 +3,12 @@
 /***********************************************************************
  * This file is part of AssistantFoundation for BASE3 Framework.
  *
- * AssistantFoundation defines reusable contracts for AI assistants and agents.
- * It provides DTOs, models, and interfaces for retrieval, speech and tools.
- * Implementations reside in independent BASE3 runtime plugins.
+ * AssistantFoundation extends the BASE3 framework with a unified API
+ * foundation for assistants, chatbots, and agent-based systems.
+ * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -28,7 +28,9 @@ final class AgentStageSlot {
 	public const BEFORE_FINAL_ANSWER = 'before_final_answer';
 	public const AFTER_FINAL_ANSWER = 'after_final_answer';
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public static function all(): array {
 		return [
 			self::BEFORE_PLANNING,

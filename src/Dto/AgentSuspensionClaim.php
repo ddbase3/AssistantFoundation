@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -17,7 +17,9 @@
 
 namespace Base3\AssistantFoundation\Dto;
 
-/** Internal lease for one server-owned agent suspension. */
+/**
+ * Internal lease for one server-owned agent suspension.
+ */
 final class AgentSuspensionClaim {
 
 	public function __construct(

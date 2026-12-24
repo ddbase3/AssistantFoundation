@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -41,7 +41,9 @@ final class AgentConversationState {
 		}
 	}
 
-	/** @return array<int,AgentConversation> */
+	/**
+	 * @return array<int,AgentConversation>
+	 */
 	public function getConversations(): array {
 		return $this->conversations;
 	}
@@ -50,7 +52,9 @@ final class AgentConversationState {
 		return $this->activeConversation;
 	}
 
-	/** @return array<int,array<string,mixed>> */
+	/**
+	 * @return array<int,array<string,mixed>>
+	 */
 	public function getMessages(): array {
 		return $this->messages;
 	}
@@ -59,12 +63,16 @@ final class AgentConversationState {
 		return $this->nodeId;
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getWarnings(): array {
 		return $this->warnings;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'conversations' => array_map(

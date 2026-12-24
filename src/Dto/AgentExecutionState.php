@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -62,17 +62,28 @@ final class AgentExecutionState {
 	public function getIteration(): int { return $this->iteration; }
 	public function getMaxIterations(): int { return $this->maxIterations; }
 	public function getCallIndex(): int { return $this->callIndex; }
-	/** @return array<int,mixed> */ public function getActions(): array { return $this->actions; }
-	/** @return array<int,mixed> */ public function getActionDecisions(): array { return $this->actionDecisions; }
-	/** @return array<int,mixed> */ public function getExecutedToolCalls(): array { return $this->executedToolCalls; }
-	/** @return array<int,mixed> */ public function getModelResults(): array { return $this->modelResults; }
-	/** @return array<int,mixed> */ public function getStageTrace(): array { return $this->stageTrace; }
-	/** @return array<int,mixed> */ public function getCapabilitySelections(): array { return $this->capabilitySelections; }
-	/** @return array<int,mixed> */ public function getToolContractValidations(): array { return $this->toolContractValidations; }
-	/** @return array<int,mixed> */ public function getToolCacheRecords(): array { return $this->toolCacheRecords; }
-	/** @return array<int,mixed> */ public function getProgressAssessments(): array { return $this->progressAssessments; }
+	/**
+	 * @return array<int,mixed> */ public function getActions(): array { return $this->actions; }
+	/**
+	 * @return array<int,mixed> */ public function getActionDecisions(): array { return $this->actionDecisions; }
+	/**
+	 * @return array<int,mixed> */ public function getExecutedToolCalls(): array { return $this->executedToolCalls; }
+	/**
+	 * @return array<int,mixed> */ public function getModelResults(): array { return $this->modelResults; }
+	/**
+	 * @return array<int,mixed> */ public function getStageTrace(): array { return $this->stageTrace; }
+	/**
+	 * @return array<int,mixed> */ public function getCapabilitySelections(): array { return $this->capabilitySelections; }
+	/**
+	 * @return array<int,mixed> */ public function getToolContractValidations(): array { return $this->toolContractValidations; }
+	/**
+	 * @return array<int,mixed> */ public function getToolCacheRecords(): array { return $this->toolCacheRecords; }
+	/**
+	 * @return array<int,mixed> */ public function getProgressAssessments(): array { return $this->progressAssessments; }
 
-	/** @param array<int,mixed> $modelResults */
+	/**
+	 * @param array<int,mixed> $modelResults
+	 */
 	public function withModelResults(array $modelResults): self {
 		return new self(
 			status: $this->status,
@@ -92,7 +103,9 @@ final class AgentExecutionState {
 		);
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'status' => $this->status,
@@ -112,7 +125,9 @@ final class AgentExecutionState {
 		];
 	}
 
-	/** @param array<int,mixed> $values */
+	/**
+	 * @param array<int,mixed> $values
+	 */
 	private static function normalizeList(array $values): array {
 		return array_map(
 			static fn(mixed $value): mixed => is_object($value) && method_exists($value, 'toArray')

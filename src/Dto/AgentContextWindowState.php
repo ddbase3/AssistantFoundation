@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -31,10 +31,14 @@ final class AgentContextWindowState {
 		private readonly array $compactions = []
 	) {}
 
-	/** @return array<int,mixed> */ public function getAssessments(): array { return $this->assessments; }
-	/** @return array<int,mixed> */ public function getCompactions(): array { return $this->compactions; }
+	/**
+	 * @return array<int,mixed> */ public function getAssessments(): array { return $this->assessments; }
+	/**
+	 * @return array<int,mixed> */ public function getCompactions(): array { return $this->compactions; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'assessments' => self::normalizeList($this->assessments),
@@ -42,7 +46,9 @@ final class AgentContextWindowState {
 		];
 	}
 
-	/** @param array<int,mixed> $values */
+	/**
+	 * @param array<int,mixed> $values
+	 */
 	private static function normalizeList(array $values): array {
 		return array_map(
 			static fn(mixed $value): mixed => is_object($value) && method_exists($value, 'toArray')

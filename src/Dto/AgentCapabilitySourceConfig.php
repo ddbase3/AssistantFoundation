@@ -3,12 +3,12 @@
 /***********************************************************************
  * This file is part of AssistantFoundation for BASE3 Framework.
  *
- * AssistantFoundation defines reusable contracts for AI assistants and agents.
- * It provides DTOs, models, and interfaces for retrieval, speech and tools.
- * Implementations reside in independent BASE3 runtime plugins.
+ * AssistantFoundation extends the BASE3 framework with a unified API
+ * foundation for assistants, chatbots, and agent-based systems.
+ * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -57,27 +57,37 @@ final class AgentCapabilitySourceConfig {
 		);
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getToolIds(): array {
 		return $this->toolIds;
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getProviderIds(): array {
 		return $this->providerIds;
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getModuleIds(): array {
 		return $this->moduleIds;
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getResourceProviderIds(): array {
 		return $this->resourceProviderIds;
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getPromptProviderIds(): array {
 		return $this->promptProviderIds;
 	}
@@ -94,7 +104,9 @@ final class AgentCapabilitySourceConfig {
 			&& $this->promptProviderIds === [];
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'tools' => $this->toolIds,
@@ -106,7 +118,9 @@ final class AgentCapabilitySourceConfig {
 		];
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	private function normalizeIds(array $ids): array {
 		$result = [];
 		foreach ($ids as $id) {

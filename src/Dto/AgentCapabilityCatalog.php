@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -24,10 +24,14 @@ use Countable;
  */
 final class AgentCapabilityCatalog implements Countable {
 
-	/** @var array<string,AgentCapability> */
+	/**
+	 * @var array<string,AgentCapability>
+	 */
 	private array $capabilities = [];
 
-	/** @param array<int,AgentCapability> $capabilities */
+	/**
+	 * @param array<int,AgentCapability> $capabilities
+	 */
 	public function __construct(array $capabilities = []) {
 		foreach ($capabilities as $capability) {
 			if (!$capability instanceof AgentCapability) {
@@ -55,17 +59,23 @@ final class AgentCapabilityCatalog implements Countable {
 		return $this->capabilities[$name] ?? null;
 	}
 
-	/** @return array<int,AgentCapability> */
+	/**
+	 * @return array<int,AgentCapability>
+	 */
 	public function all(): array {
 		return array_values($this->capabilities);
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function names(): array {
 		return array_keys($this->capabilities);
 	}
 
-	/** @return array<int,array<string,mixed>> */
+	/**
+	 * @return array<int,array<string,mixed>>
+	 */
 	public function getToolDefinitions(): array {
 		return array_map(
 			static fn(AgentCapability $capability): array => $capability->getDefinition(),
@@ -73,7 +83,9 @@ final class AgentCapabilityCatalog implements Countable {
 		);
 	}
 
-	/** @return array<int,array<string,mixed>> */
+	/**
+	 * @return array<int,array<string,mixed>>
+	 */
 	public function toArray(): array {
 		return array_map(
 			static fn(AgentCapability $capability): array => $capability->toArray(),

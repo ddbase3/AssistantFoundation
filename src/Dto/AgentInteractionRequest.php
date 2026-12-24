@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -81,7 +81,9 @@ final class AgentInteractionRequest {
 		return $this->message;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getSummary(): array {
 		return $this->summary;
 	}
@@ -90,12 +92,16 @@ final class AgentInteractionRequest {
 		return $this->risk;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getMetadata(): array {
 		return $this->metadata;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'id' => $this->id,
@@ -122,7 +128,9 @@ final class AgentInteractionRequest {
 		return $result;
 	}
 
-	/** @param array<string,mixed> $data */
+	/**
+	 * @param array<string,mixed> $data
+	 */
 	public static function fromArray(array $data): self {
 		$action = $data['action'] ?? null;
 		if (!is_array($action)) {
@@ -142,7 +150,9 @@ final class AgentInteractionRequest {
 		);
 	}
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public static function getAllowedKinds(): array {
 		return [self::KIND_APPROVAL, self::KIND_CLARIFICATION, self::KIND_DRY_RUN];
 	}

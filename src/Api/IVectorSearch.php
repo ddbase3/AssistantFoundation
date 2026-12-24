@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -36,4 +36,3 @@ interface IVectorSearch {
 	 */
 	public function search(array $vector, int $limit = 3, ?float $minScore = null): array;
 }
-

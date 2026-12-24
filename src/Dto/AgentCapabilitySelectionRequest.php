@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -44,9 +44,13 @@ final class AgentCapabilitySelectionRequest {
 	public function getIteration(): int { return $this->iteration; }
 	public function getContextText(): string { return $this->contextText; }
 	public function getConfig(): AgentCapabilitySelectionConfig { return $this->config; }
-	/** @return array<int,string> */ public function getPreviousSelectedToolNames(): array { return $this->previousSelectedToolNames; }
-	/** @return array<int,string> */ public function getRecentToolNames(): array { return $this->recentToolNames; }
-	/** @return array<int,string> */ public function getRequiredToolNames(): array { return $this->requiredToolNames; }
+	/**
+	 * @return array<int,string> */ public function getPreviousSelectedToolNames(): array { return $this->previousSelectedToolNames; }
+	/**
+	 * @return array<int,string> */ public function getRecentToolNames(): array { return $this->recentToolNames; }
+	/**
+	 * @return array<int,string> */ public function getRequiredToolNames(): array { return $this->requiredToolNames; }
 	public function getModel(): ?IAiChatModel { return $this->model; }
-	/** @return array<int,array<string,mixed>> */ public function getMessages(): array { return $this->messages; }
+	/**
+	 * @return array<int,array<string,mixed>> */ public function getMessages(): array { return $this->messages; }
 }

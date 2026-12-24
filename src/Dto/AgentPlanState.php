@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -37,14 +37,20 @@ final class AgentPlanState {
 		}
 	}
 
-	/** @return array<int,mixed> */
+	/**
+	 * @return array<int,mixed>
+	 */
 	public function getSteps(): array { return $this->steps; }
 	public function getCurrentStepIndex(): ?int { return $this->currentStepIndex; }
 	public function getStatus(): string { return $this->status; }
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getMetadata(): array { return $this->metadata; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'steps' => $this->steps,

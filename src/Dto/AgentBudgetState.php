@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -22,16 +22,21 @@ namespace Base3\AssistantFoundation\Dto;
  */
 final class AgentBudgetState {
 
-	/** @param array<int,mixed> $assessments */
+	/**
+	 * @param array<int,mixed> $assessments
+	 */
 	public function __construct(
 		private readonly ?AgentBudget $budget = null,
 		private readonly array $assessments = []
 	) {}
 
 	public function getBudget(): ?AgentBudget { return $this->budget; }
-	/** @return array<int,mixed> */ public function getAssessments(): array { return $this->assessments; }
+	/**
+	 * @return array<int,mixed> */ public function getAssessments(): array { return $this->assessments; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'budget' => $this->budget?->toArray(),

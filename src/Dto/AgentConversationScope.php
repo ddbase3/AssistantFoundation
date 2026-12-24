@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -75,27 +75,37 @@ final class AgentConversationScope {
 		return hash('sha256', 'session:' . $sessionId);
 	}
 
-	/** @return string Canonical owner type: user or session */
+	/**
+	 * @return string Canonical owner type: user or session
+	 */
 	public function getOwnerType(): string {
 		return $this->ownerType;
 	}
 
-	/** @return string Native user ID or opaque session owner ID */
+	/**
+	 * @return string Native user ID or opaque session owner ID
+	 */
 	public function getOwnerId(): string {
 		return $this->ownerId;
 	}
 
-	/** @return string Logical channel ID */
+	/**
+	 * @return string Logical channel ID
+	 */
 	public function getChannelId(): string {
 		return $this->channelId;
 	}
 
-	/** @return string Active conversation ID, or empty when not selected */
+	/**
+	 * @return string Active conversation ID, or empty when not selected
+	 */
 	public function getConversationId(): string {
 		return $this->conversationId;
 	}
 
-	/** @return bool Whether an active conversation ID was selected */
+	/**
+	 * @return bool Whether an active conversation ID was selected
+	 */
 	public function hasConversationId(): bool {
 		return $this->conversationId !== '';
 	}
@@ -111,7 +121,9 @@ final class AgentConversationScope {
 		return new self($this->ownerType, $this->ownerId, $this->channelId, $conversationId);
 	}
 
-	/** @return array<string,string> Typed owner and conversation identifiers */
+	/**
+	 * @return array<string,string> Typed owner and conversation identifiers
+	 */
 	public function toArray(): array {
 		return [
 			'owner_type' => $this->ownerType,

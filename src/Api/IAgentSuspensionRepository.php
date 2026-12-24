@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -35,7 +35,9 @@ interface IAgentSuspensionRepository {
 
 	public function findPending(string $scopeId): ?AgentSuspensionState;
 
-	/** @return array<int,AgentSuspensionState> */
+	/**
+	 * @return array<int,AgentSuspensionState>
+	 */
 	public function findAll(string $scopeId): array;
 
 	public function claim(string $resumeHandle): AgentSuspensionClaim;

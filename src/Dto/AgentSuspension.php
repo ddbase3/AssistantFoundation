@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -55,16 +55,24 @@ final class AgentSuspension {
 
 	public function getId(): string { return $this->id; }
 	public function getStatus(): string { return $this->status; }
-	/** @return array<int,AgentInteractionRequest> */
+	/**
+	 * @return array<int,AgentInteractionRequest>
+	 */
 	public function getRequests(): array { return $this->requests; }
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getState(): array { return $this->state; }
 	public function getCreatedAt(): string { return $this->createdAt; }
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getMetadata(): array { return $this->metadata; }
 	public function getScopeId(): string { return $this->scopeId; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'id' => $this->id,
@@ -80,7 +88,9 @@ final class AgentSuspension {
 		];
 	}
 
-	/** @param array<string,mixed> $data */
+	/**
+	 * @param array<string,mixed> $data
+	 */
 	public static function fromArray(array $data): self {
 		$requests = [];
 		foreach (($data['requests'] ?? []) as $request) {

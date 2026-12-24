@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -53,12 +53,17 @@ final class AgentCapabilitySelection {
 	public function getStrategy(): string { return $this->strategy; }
 	public function getCatalogSize(): int { return $this->catalogSize; }
 	public function getEligibleSize(): int { return $this->eligibleSize; }
-	/** @return array<int,AgentCapability> */ public function getCapabilities(): array { return $this->capabilities; }
-	/** @return array<string,float> */ public function getScores(): array { return $this->scores; }
-	/** @return array<string,array<int,string>> */ public function getReasons(): array { return $this->reasons; }
+	/**
+	 * @return array<int,AgentCapability> */ public function getCapabilities(): array { return $this->capabilities; }
+	/**
+	 * @return array<string,float> */ public function getScores(): array { return $this->scores; }
+	/**
+	 * @return array<string,array<int,string>> */ public function getReasons(): array { return $this->reasons; }
 	public function getModelMetadata(): ?AiResultMetadata { return $this->modelMetadata; }
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getToolNames(): array {
 		return array_map(
 			static fn(AgentCapability $capability): string => $capability->getName(),
@@ -75,7 +80,9 @@ final class AgentCapabilitySelection {
 		return false;
 	}
 
-	/** @return array<int,array<string,mixed>> */
+	/**
+	 * @return array<int,array<string,mixed>>
+	 */
 	public function getToolDefinitions(): array {
 		return array_map(
 			static fn(AgentCapability $capability): array => $capability->getDefinition(),
@@ -83,7 +90,9 @@ final class AgentCapabilitySelection {
 		);
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		$result = [
 			'iteration' => $this->iteration,

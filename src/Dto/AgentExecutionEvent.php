@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -24,10 +24,14 @@ final class AgentExecutionEvent {
 
 	private readonly string $name;
 
-	/** @var array<string,mixed> */
+	/**
+	 * @var array<string,mixed>
+	 */
 	private readonly array $payload;
 
-	/** @param array<string,mixed> $payload */
+	/**
+	 * @param array<string,mixed> $payload
+	 */
 	public function __construct(string $name, array $payload = []) {
 		$name = trim($name);
 		if ($name === '') {
@@ -41,12 +45,16 @@ final class AgentExecutionEvent {
 		return $this->name;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getPayload(): array {
 		return $this->payload;
 	}
 
-	/** @return array{name:string,payload:array<string,mixed>} */
+	/**
+	 * @return array{name:string,payload:array<string,mixed>}
+	 */
 	public function toArray(): array {
 		return [
 			'name' => $this->name,

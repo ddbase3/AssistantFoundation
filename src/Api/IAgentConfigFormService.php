@@ -3,11 +3,12 @@
 /***********************************************************************
  * This file is part of AssistantFoundation for BASE3 Framework.
  *
- * AssistantFoundation provides shared contracts, DTOs, models and
- * exceptions for assistant and agent integrations.
+ * AssistantFoundation extends the BASE3 framework with a unified API
+ * foundation for assistants, chatbots, and agent-based systems.
+ * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -23,7 +24,9 @@ use Base3\CoreFoundation\Api\IMvcView;
  */
 interface IAgentConfigFormService {
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getDefaultSettings(): array;
 
 	/**
@@ -38,7 +41,9 @@ interface IAgentConfigFormService {
 	 */
 	public function getPostedSettings(array &$errors, ?string $runtimeId = null): array;
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getPostedViewValues(?string $runtimeId = null): array;
 
 	/**

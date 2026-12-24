@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -17,10 +17,14 @@
 
 namespace Base3\AssistantFoundation\Dto;
 
-/** Transport-neutral resume input containing an opaque handle and either explicit responses or natural-language input. */
+/**
+ * Transport-neutral resume input containing an opaque handle and either explicit responses or natural-language input.
+ */
 final class AgentResume {
 
-	/** @param array<int,AgentInteractionResponse> $responses */
+	/**
+	 * @param array<int,AgentInteractionResponse> $responses
+	 */
 	public function __construct(
 		private readonly string $resumeHandle,
 		private readonly array $responses = [],
@@ -37,13 +41,17 @@ final class AgentResume {
 	}
 
 	public function getResumeHandle(): string { return $this->resumeHandle; }
-	/** @return array<int,AgentInteractionResponse> */
+	/**
+	 * @return array<int,AgentInteractionResponse>
+	 */
 	public function getResponses(): array { return $this->responses; }
 	public function getResponseText(): string { return $this->responseText; }
 	public function hasExplicitResponses(): bool { return $this->responses !== []; }
 	public function hasResponseText(): bool { return trim($this->responseText) !== ''; }
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		$result = [
 			'resume_handle' => $this->resumeHandle,
@@ -60,7 +68,9 @@ final class AgentResume {
 		return $result;
 	}
 
-	/** @param array<string,mixed> $data */
+	/**
+	 * @param array<string,mixed> $data
+	 */
 	public static function fromArray(array $data): self {
 		$responses = [];
 		foreach (($data['responses'] ?? []) as $response) {

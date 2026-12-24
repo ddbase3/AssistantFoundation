@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -25,11 +25,15 @@ use Base3\CoreFoundation\Api\IBase;
  */
 interface IAgentToolProfileService extends IBase {
 
-	/** @return array<int,array<string,mixed>> */
+	/**
+	 * @return array<int,array<string,mixed>>
+	 */
 	public function getOptions(): array;
 
 	public function hasProfile(string $profileId): bool;
 
-	/** @param array<int,string> $profileIds */
+	/**
+	 * @param array<int,string> $profileIds
+	 */
 	public function resolve(array $profileIds, AgentExecutionRequest $request): IAgentToolSet;
 }

@@ -3,11 +3,12 @@
 /***********************************************************************
  * This file is part of AssistantFoundation for BASE3 Framework.
  *
- * AssistantFoundation provides shared contracts, DTOs, models and
- * exceptions for assistant and agent integrations.
+ * AssistantFoundation extends the BASE3 framework with a unified API
+ * foundation for assistants, chatbots, and agent-based systems.
+ * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -38,13 +39,19 @@ interface IAssistantResponseExtension extends IComponent {
 
 	public function isEnabledByDefault(): bool;
 
-	/** @return array<int,string> */
+	/**
+	 * @return array<int,string>
+	 */
 	public function getRequirements(): array;
 
-	/** @param array<string,mixed> $context */
+	/**
+	 * @param array<string,mixed> $context
+	 */
 	public function getSystemPrompt(array $context): string;
 
-	/** @param array<string,mixed> $context */
+	/**
+	 * @param array<string,mixed> $context
+	 */
 	public function getClientPlugin(array $context): ?AssistantResponseClientPlugin;
 
 	/**

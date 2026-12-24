@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -42,18 +42,24 @@ final class AgentResultState {
 	) {}
 
 	public function isCompleted(): bool { return $this->completed; }
-	/** @return array<string,mixed>|null */ public function getFinalAssistantMessage(): ?array { return $this->finalAssistantMessage; }
+	/**
+	 * @return array<string,mixed>|null */ public function getFinalAssistantMessage(): ?array { return $this->finalAssistantMessage; }
 	public function getFinalOutputContent(): string { return $this->finalOutputContent; }
 	public function getFinalResponseMode(): string { return $this->finalResponseMode; }
-	/** @return array<int,mixed> */ public function getResultVerifications(): array { return $this->resultVerifications; }
-	/** @return array<int,mixed> */ public function getContinuationDecisions(): array { return $this->continuationDecisions; }
+	/**
+	 * @return array<int,mixed> */ public function getResultVerifications(): array { return $this->resultVerifications; }
+	/**
+	 * @return array<int,mixed> */ public function getContinuationDecisions(): array { return $this->continuationDecisions; }
 	public function getFinalResponseInstruction(): string { return $this->finalResponseInstruction; }
 	public function getFailureCode(): string { return $this->failureCode; }
 	public function getFailureMessage(): string { return $this->failureMessage; }
-	/** @return array<string,mixed> */ public function getFailureDetail(): array { return $this->failureDetail; }
+	/**
+	 * @return array<string,mixed> */ public function getFailureDetail(): array { return $this->failureDetail; }
 	public function hasFailure(): bool { return $this->failureCode !== '' || $this->failureMessage !== ''; }
 
-	/** @param array<string,mixed>|null $finalAssistantMessage */
+	/**
+	 * @param array<string,mixed>|null $finalAssistantMessage
+	 */
 	public function withFinalOutput(
 		string $content,
 		?array $finalAssistantMessage = null,
@@ -82,7 +88,9 @@ final class AgentResultState {
 		);
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'completed' => $this->completed,
@@ -98,7 +106,9 @@ final class AgentResultState {
 		];
 	}
 
-	/** @param array<int,mixed> $values */
+	/**
+	 * @param array<int,mixed> $values
+	 */
 	private static function normalizeList(array $values): array {
 		return array_map(
 			static fn(mixed $value): mixed => is_object($value) && method_exists($value, 'toArray')

@@ -8,7 +8,7 @@
  * It provides shared interfaces for modular AI integration.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
  * https://base3.de/v/assistantfoundation
@@ -17,7 +17,9 @@
 
 namespace Base3\AssistantFoundation\Dto;
 
-/** Provider-neutral result of the final mutation check immediately before commit. */
+/**
+ * Provider-neutral result of the final mutation check immediately before commit.
+ */
 final class AgentMutationCommitDecision {
 
 	public const CODE_ALLOWED = 'allowed';
@@ -27,7 +29,9 @@ final class AgentMutationCommitDecision {
 	public const CODE_GUARD_UNAVAILABLE = 'mutation_commit_guard_unavailable';
 	public const CODE_REJECTED = 'mutation_commit_rejected';
 
-	/** @param array<string,mixed> $metadata */
+	/**
+	 * @param array<string,mixed> $metadata
+	 */
 	public function __construct(
 		private readonly bool $allowed,
 		private readonly string $code,
@@ -39,12 +43,16 @@ final class AgentMutationCommitDecision {
 		}
 	}
 
-	/** @param array<string,mixed> $metadata */
+	/**
+	 * @param array<string,mixed> $metadata
+	 */
 	public static function allow(string $reason = '', array $metadata = []): self {
 		return new self(true, self::CODE_ALLOWED, $reason, $metadata);
 	}
 
-	/** @param array<string,mixed> $metadata */
+	/**
+	 * @param array<string,mixed> $metadata
+	 */
 	public static function deny(string $code, string $reason, array $metadata = []): self {
 		return new self(false, $code, $reason, $metadata);
 	}
@@ -61,12 +69,16 @@ final class AgentMutationCommitDecision {
 		return $this->reason;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function getMetadata(): array {
 		return $this->metadata;
 	}
 
-	/** @return array<string,mixed> */
+	/**
+	 * @return array<string,mixed>
+	 */
 	public function toArray(): array {
 		return [
 			'allowed' => $this->allowed,
@@ -76,7 +88,9 @@ final class AgentMutationCommitDecision {
 		];
 	}
 
-	/** @param array<string,mixed> $data */
+	/**
+	 * @param array<string,mixed> $data
+	 */
 	public static function fromArray(array $data): self {
 		return new self(
 			($data['allowed'] ?? false) === true,
